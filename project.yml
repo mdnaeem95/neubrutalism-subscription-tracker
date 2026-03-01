@@ -1,0 +1,93 @@
+name: Subtrackr
+options:
+  bundleIdPrefix: com.neubrutalism
+  deploymentTarget:
+    iOS: "17.0"
+  xcodeVersion: "16.0"
+  createIntermediateGroups: true
+  generateEmptyDirectories: true
+
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    SWIFT_STRICT_CONCURRENCY: complete
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+
+packages:
+  RevenueCat:
+    url: https://github.com/RevenueCat/purchases-ios
+    majorVersion: 5.0.0
+  GoogleMobileAds:
+    url: https://github.com/googleads/swift-package-manager-google-mobile-ads
+    majorVersion: 11.0.0
+
+targets:
+  Subtrackr:
+    type: application
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - path: .
+        excludes:
+          - "project.yml"
+          - "*.xcodeproj"
+          - "*.xcworkspace"
+          - "SubtrackrWidget"
+          - ".build"
+          - ".swiftpm"
+          - "Packages"
+          - ".claude"
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.neubrutalism.subtrackr
+        INFOPLIST_FILE: Info.plist
+        CODE_SIGN_ENTITLEMENTS: Subtrackr.entitlements
+        PRODUCT_NAME: Subtrackr
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        GENERATE_INFOPLIST_FILE: false
+        SWIFT_EMIT_LOC_STRINGS: "YES"
+    dependencies:
+      - package: RevenueCat
+        product: RevenueCat
+      - package: GoogleMobileAds
+        product: GoogleMobileAds
+      - target: SubtrackrWidget
+    entitlements:
+      path: Subtrackr.entitlements
+      properties:
+        com.apple.security.application-groups:
+          - group.com.neubrutalism.subtrackr
+
+  SubtrackrWidget:
+    type: app-extension
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - path: SubtrackrWidget
+      - path: Data/Models
+      - path: Core/Design/DesignTokens.swift
+      - path: Core/Design/ColorExtensions.swift
+      - path: Core/Design/FontExtensions.swift
+      - path: Core/Extensions/Date+Extensions.swift
+      - path: Core/Extensions/Decimal+Currency.swift
+      - path: Core/Utilities/Constants.swift
+      - path: Core/Utilities/SharedModelContainer.swift
+      - path: Core/Utilities/DateHelper.swift
+      - path: Resources/Fonts
+      - path: Resources/Assets.xcassets
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.neubrutalism.subtrackr.widget
+        INFOPLIST_FILE: SubtrackrWidget/Info.plist
+        CODE_SIGN_ENTITLEMENTS: SubtrackrWidget/SubtrackrWidget.entitlements
+        PRODUCT_NAME: SubtrackrWidget
+        GENERATE_INFOPLIST_FILE: false
+        SWIFT_EMIT_LOC_STRINGS: "YES"
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+    entitlements:
+      path: SubtrackrWidget/SubtrackrWidget.entitlements
+      properties:
+        com.apple.security.application-groups:
+          - group.com.neubrutalism.subtrackr
