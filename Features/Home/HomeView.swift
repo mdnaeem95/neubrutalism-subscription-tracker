@@ -53,7 +53,7 @@ private struct HomeContentView: View {
     private var headerSection: some View {
         HStack {
             VStack(alignment: .leading, spacing: 2) {
-                Text("SubTrack")
+                Text("Recur")
                     .font(.neuH1)
                     .foregroundStyle(Color.neuText)
                 Text(viewModel.currentMonthYear.uppercased())

@@ -25,7 +25,7 @@ enum AppConstants {
     }
 
     enum AppGroup {
-        static let identifier = "group.com.neubrutalism.subtrackr"
+        static let identifier = "group.com.subtrackr.app"
     }
 
     enum NotificationIdentifiers {

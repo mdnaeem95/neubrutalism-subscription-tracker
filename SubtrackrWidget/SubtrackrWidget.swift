@@ -22,7 +22,7 @@ struct SubtrackrWidget: Widget {
         StaticConfiguration(kind: kind, provider: SubtrackrProvider()) { entry in
             SubtrackrWidgetEntryView(entry: entry)
         }
-        .configurationDisplayName("SubTrack")
+        .configurationDisplayName("Recur")
         .description("Track your subscription spending.")
         .supportedFamilies([.systemSmall, .systemMedium])
     }

@@ -40,7 +40,7 @@ targets:
           - ".claude"
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.neubrutalism.subtrackr
+        PRODUCT_BUNDLE_IDENTIFIER: com.subtrackr.app
         INFOPLIST_FILE: Info.plist
         CODE_SIGN_ENTITLEMENTS: Subtrackr.entitlements
         PRODUCT_NAME: Subtrackr
@@ -58,7 +58,7 @@ targets:
       path: Subtrackr.entitlements
       properties:
         com.apple.security.application-groups:
-          - group.com.neubrutalism.subtrackr
+          - group.com.subtrackr.app
 
   SubtrackrWidget:
     type: app-extension
@@ -79,7 +79,7 @@ targets:
       - path: Resources/Assets.xcassets
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.neubrutalism.subtrackr.widget
+        PRODUCT_BUNDLE_IDENTIFIER: com.subtrackr.app.widget
         INFOPLIST_FILE: SubtrackrWidget/Info.plist
         CODE_SIGN_ENTITLEMENTS: SubtrackrWidget/SubtrackrWidget.entitlements
         PRODUCT_NAME: SubtrackrWidget
@@ -90,4 +90,4 @@ targets:
       path: SubtrackrWidget/SubtrackrWidget.entitlements
       properties:
         com.apple.security.application-groups:
-          - group.com.neubrutalism.subtrackr
+          - group.com.subtrackr.app

@@ -53,7 +53,7 @@ struct PaywallView: View {
                 .font(.neuDisplay)
                 .foregroundStyle(Color.neuText)
 
-            Text("Unlock the full SubTrack experience")
+            Text("Unlock the full Recur experience")
                 .font(.neuBody)
                 .foregroundStyle(Color.neuTextSecondary)
                 .multilineTextAlignment(.center)

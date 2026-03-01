@@ -4,7 +4,7 @@
 <dict>
 	<key>com.apple.security.application-groups</key>
 	<array>
-		<string>group.com.neubrutalism.subtrackr</string>
+		<string>group.com.subtrackr.app</string>
 	</array>
 </dict>
 </plist>

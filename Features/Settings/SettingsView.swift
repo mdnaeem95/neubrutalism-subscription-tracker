@@ -106,7 +106,7 @@ struct SettingsView: View {
 
     private var proSection: some View {
         VStack(alignment: .leading, spacing: NeuDesign.spacingSM) {
-            sectionTitle("SUBTRACK PRO")
+            sectionTitle("RECUR PRO")
 
             if viewModel.isPro {
                 NeuCard(backgroundColor: .neuAccent) {

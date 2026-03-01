@@ -26,7 +26,7 @@ struct SplashScreenView: View {
 
                 // App Name
                 VStack(spacing: NeuDesign.spacingXS) {
-                    Text("SubTrack")
+                    Text("Recur")
                         .font(.spaceMono(size: 28, weight: .bold))
                         .foregroundStyle(Color.neuText)
 
